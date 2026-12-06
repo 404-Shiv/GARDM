@@ -1,0 +1,9 @@
+[
+  {
+    "question": "What is the primary purpose of GARDM?",
+    "expected_answer": "GARDM is a local AI-powered document intelligence platform built around Retrieval-Augmented Generation (RAG) to upload documents, retrieve relevant information, and generate grounded answers with verifiable citations.",
+    "expected_document": "gardm_overview.pdf",
+    "expected_pages": [1],
+    "relevant_chunk_ids": []
+  }
+]
