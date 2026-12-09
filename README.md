@@ -64,16 +64,13 @@ GARDM/
 
 ### 6.1 Python Backend
 ```powershell
-cd D:\GAR\GARDM
+
 .\venv\Scripts\activate
 pip install -r backend\requirements.txt
 ```
 
 ### 6.2 Node Frontend
-```powershell
-cd D:\GAR\GARDM\frontend
-npm install
-```
+
 
 ### 6.3 Ollama & Qwen3 4B
 1. Install Ollama for Windows and ensure the service is running (`ollama serve`).
@@ -83,13 +80,11 @@ npm install
    ```
 
 ### 6.4 Embedding Model (`BAAI/bge-small-en-v1.5`)
-Set `HF_HOME=D:\GAR\GARDM\models` (handled automatically by `start_backend.bat` and `backend/app/core/config.py`). The model downloads once into `D:\GAR\GARDM\models` on first indexing or search, and is reused across restarts.
+Set `HF_HOME` (handled automatically by `start_backend.bat` and `backend/app/core/config.py`). The model downloads once into on first indexing or search, and is reused across restarts.
 
 ## 7. Running GARDM
 Double-click `start_gardm.bat` or run from PowerShell:
-```powershell
-D:\GAR\GARDM\start_gardm.bat
-```
+
 - **Frontend**: http://localhost:5173
 - **Backend**: http://localhost:8000
 - **API Docs**: http://localhost:8000/docs
@@ -112,7 +107,7 @@ Datasets live in `evaluation/datasets/*.json` with fields `question`, `expected_
 D:\GAR\GARDM\venv\Scripts\python.exe -m pytest D:\GAR\GARDM\backend\tests -v
 
 # Frontend tests
-cd D:\GAR\GARDM\frontend
+cd 
 npm run test
 ```
 
