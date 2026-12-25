@@ -61,6 +61,16 @@ def load_dataset(dataset_name: str) -> list[dict[str, Any]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, list) or len(data) == 0:
         raise ValueError(f"Evaluation dataset '{safe_name}' is empty or invalid.")
+    for idx, case in enumerate(data, start=1):
+        if not isinstance(case, dict):
+            raise ValueError(
+                f"Evaluation dataset '{safe_name}' entry #{idx} must be a JSON object."
+            )
+        question = case.get("question")
+        if not isinstance(question, str) or not question.strip():
+            raise ValueError(
+                f"Evaluation dataset '{safe_name}' entry #{idx} is missing a non-empty 'question'."
+            )
     return data
 
 
