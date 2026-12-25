@@ -9,8 +9,12 @@ from typing import Any
 
 def build_excerpt(content: str, max_len: int = 280) -> str:
     text = re.sub(r"\s+", " ", content or "").strip()
+    if max_len <= 0:
+        return ""
     if len(text) <= max_len:
         return text
+    if max_len <= 3:
+        return text[:max_len]
     return text[: max_len - 3].rstrip() + "..."
 
 
@@ -60,10 +64,12 @@ def validate_citations(
 
     # Detect page numbers mentioned in LLM output that are not in retrieved chunks
     warnings: list[str] = []
-    mentioned_pages = re.findall(r"\b[Pp]age\s+(\d+)\b", answer_text or "")
+    seen_warned_pages: set[int] = set()
+    mentioned_pages = re.findall(r"\bpage\s+(\d+)\b", answer_text or "", flags=re.IGNORECASE)
     for p_str in mentioned_pages:
         p_num = int(p_str)
-        if p_num not in valid_page_numbers:
+        if p_num not in valid_page_numbers and p_num not in seen_warned_pages:
+            seen_warned_pages.add(p_num)
             warnings.append(
                 f"Answer referenced Page {p_num}, which was not among the retrieved source pages."
             )
