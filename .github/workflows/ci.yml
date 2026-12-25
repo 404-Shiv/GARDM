@@ -1,0 +1,30 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install "fastapi>=0.115.0" "pydantic>=2.0.0" "pydantic-settings>=2.0.0" "python-multipart>=0.0.9" "pymupdf>=1.24.0" "numpy>=1.26.0" "scikit-learn>=1.4.0" "rank-bm25>=0.2.2" "requests>=2.31.0" "python-dotenv>=1.0.0" "pytest>=8.0.0" "httpx>=0.27.0"
+
+      - name: Run backend pytest suite
+        run: python -m pytest -q tests
